@@ -62,6 +62,7 @@
 //   - Writes to a register in sleep mode take effect only on the return to
 //     normal mode (section 4-10 (1)); `power_set` is the way out.
 
+use std.bits
 use embedded_hal.{ BoardI2c, BoardTimer, I2cBus, Timer }
 use dev_bus.{ DeviceWiring, DevBytes, DevBurst }
 use dev_thermo.{ TempMilliC, Thermometer }
@@ -163,10 +164,7 @@ pub fn i2c_setup<B: I2cBus>(bus: B, w: DeviceWiring) -> Bool [hw]
 
 // The signed value of a 12-bit two's complement count.
 pub fn s12(raw: Int) -> Int
-    let v = raw & 0xFFF
-    if v >= 0x800
-        return v - 0x1000
-    v
+    bits.sign_extend(raw, 12)
 
 // The temperature of a pixel count in millidegrees Celsius: 0.25 degrees a
 // count, so exact.

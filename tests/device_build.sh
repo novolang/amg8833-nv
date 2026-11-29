@@ -24,12 +24,12 @@ cp "$PKG/examples/thermal_reader.nv" "$WORK/src/main.nv"
 cat > "$WORK/novo.toml" <<EOF
 [package]
 name    = "amg8833-nv-device"
-version = "0.2.0"
+version = "0.2.1"
 main    = "src/main.nv"
 
 [dependencies]
 amg8833-nv       = { path = "$PKG" }
-devices-nv      = "^0.4.0"
+devices-nv      = "^0.4.1"
 embedded-hal-nv = "^0.4.0"
 EOF
 

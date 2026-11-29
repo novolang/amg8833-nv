@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1 — 2026-11-29
+
+The package asks for devices-nv ^0.4.1, the release the migrated drivers ask for, and for novo 0.26.3 or later, for the sign extension that the standard library holds.
+
+### Changed
+
+- `s12` is `bits.sign_extend(raw, 12)`.  No signature and no answer changed.
+- The package keeps its `AmgPort`: its `read_regs` fills a `DevBurst` of 128 bytes, where devices-nv's `RegPort.read_regs` fills a `DevBytes`, so `RegPort` does not apply.  `i2c_setup` keeps its body because it takes no pin port.
+- Image size of `examples/thermal_reader.nv`, flash total, before and after: 14,496 and 14,472 bytes on nrf52840-dk, 15,944 and 15,928 on nrf54lm20-dk, 9,984 and 9,960 on nrf52-qemu.
+
 ## 0.2.0 — 2026-11-12
 
 The release depends on devices-nv 0.4.0 and embedded-hal-nv 0.4.0.
