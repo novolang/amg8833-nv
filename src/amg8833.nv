@@ -330,7 +330,7 @@ pub fn levels_get<P: AmgPort>(p: P, var out: Vec[Int; 3]) -> Bool [hw]
     if not p.read_regs(REG_INT_HI, 6, var b)
         return false
     for i in 0..3
-        let raw = b[2 * i] as Int | (b[2 * i + 1] as Int << 8)
+        let raw = bytes.read_u16_le(b, 2 * i)
         let _ = out.push(level_milli_c(raw))
     true
 
@@ -364,7 +364,7 @@ pub fn thermistor_read<P: AmgPort>(p: P) -> ?Int [hw]
     var b: DevBurst = Vec.new()
     if not p.read_regs(REG_TTH, 2, var b)
         return None
-    Some(thermistor_milli_c(b[0] as Int | (b[1] as Int << 8)))
+    Some(thermistor_milli_c(bytes.read_u16_le(b, 0)))
 
 // The thermistor as a `TempMilliC`, or `None` when the part did not answer.
 pub fn temp_of<P: AmgPort>(p: P) -> ?TempMilliC [hw]
@@ -381,7 +381,7 @@ pub fn frame_read<P: AmgPort>(p: P, var out: ThermalFrame) -> Bool [hw]
     if not p.read_regs(REG_PIXELS, 128, var b)
         return false
     for i in 0..PIXELS
-        let _ = out.push(pixel_milli_c(b[2 * i] as Int | (b[2 * i + 1] as Int << 8)) as i32)
+        let _ = out.push(pixel_milli_c(bytes.read_u16_le(b, 2 * i)) as i32)
     true
 
 // Brings the part up: the bus at 400 kHz, normal mode, the initial reset, the

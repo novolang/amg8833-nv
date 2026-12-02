@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2 — 2026-12-02
+
+### Changed
+
+- The three readers of 16-bit little-endian words (the interrupt levels, the thermistor and the 64 pixels) call `bytes.read_u16_le` in place of shifting and or-ing the two octets.  No signature and no answer changed.  The package needs novo 0.26.7 or later, whose reader over a `Vec[u8; N]` links no larger than the shifts on a device.
+- Image size of `examples/thermal_reader.nv`, flash total, before and after: 14,152 and 14,056 bytes on nrf52840-dk, 15,544 and 15,440 on nrf54lm20-dk, 9,640 and 9,528 on nrf52-qemu.
+
 ## 0.2.1 — 2026-11-29
 
 The package asks for devices-nv ^0.4.1, the release the migrated drivers ask for, and for novo 0.26.3 or later, for the sign extension that the standard library holds.

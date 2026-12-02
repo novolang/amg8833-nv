@@ -24,7 +24,7 @@ cp "$PKG/examples/thermal_reader.nv" "$WORK/src/main.nv"
 cat > "$WORK/novo.toml" <<EOF
 [package]
 name    = "amg8833-nv-device"
-version = "0.2.1"
+version = "0.2.2"
 main    = "src/main.nv"
 
 [dependencies]
